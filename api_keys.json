@@ -1,0 +1,22 @@
+{
+    "virustotal_api_key": "",
+    "hybrid_analysis_api_key": "",
+    "google_gemini_api_key": "",
+    "groq_api_key": "",
+    "tavily_api_key": "",
+    "exa_api_key": "",
+    "otx_api_key": "",
+    "metadefender_api_key": "",
+    "timeout": 30,
+    "api_settings": {
+        "vt_enabled": true,
+        "ha_enabled": true,
+        "otx_enabled": true,
+        "groq_enabled": true,
+        "gemini_enabled": true,
+        "tavily_enabled": true,
+        "exa_enabled": true,
+        "metadefender_enabled": true,
+        "timeout_seconds": 30
+    }
+}

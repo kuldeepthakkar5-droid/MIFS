@@ -1,0 +1,76 @@
+{
+  "pattern_exceptions": {
+    "Binary_Anomaly_executable_embedded": {
+      "exclude_if_contains": [
+        "c2pa",
+        "jumbf",
+        "Content Provenance",
+        "digital signature",
+        "GPT-4o",
+        "OpenAI API",
+        "trainedAlgorithmicMedia",
+        "DALL-E",
+        "ChatGPT",
+        "Midjourney",
+        "Stable Diffusion"
+      ]
+    },
+    "Pixel_Hidden_Data_suspicious_text": {
+      "exclude_if_ai_generated": true,
+      "ai_indicators": [
+        "c2pa",
+        "GPT-4o",
+        "OpenAI API",
+        "trainedAlgorithmicMedia",
+        "jumbf manifest",
+        "DALL-E",
+        "ChatGPT",
+        "Midjourney",
+        "Stable Diffusion",
+        "Content Provenance",
+        "digital signature",
+        "OpenAI",
+        "AI-generated"
+      ],
+      "exclude_if_whatsapp": true,
+      "whatsapp_indicators": [
+        "baseline dct",
+        "huffman coding",
+        "ycbcr4:2:0"
+      ],
+      "min_meaningful_ratio": 0.1
+    },
+    "ROT13": {
+      "exclude_if_ai_generated": true,
+      "ai_indicators": [
+        "c2pa",
+        "GPT-4o",
+        "OpenAI API",
+        "trainedAlgorithmicMedia",
+        "jumbf manifest",
+        "DALL-E",
+        "ChatGPT"
+      ]
+    }
+  },
+  "ai_generated_content": {
+    "enabled": true,
+    "indicators": [
+      "c2pa",
+      "jumbf",
+      "Content Provenance",
+      "digital signature",
+      "GPT-4o",
+      "OpenAI API",
+      "trainedAlgorithmicMedia",
+      "DALL-E",
+      "ChatGPT",
+      "Midjourney",
+      "Stable Diffusion",
+      "OpenAI",
+      "AI-generated"
+    ],
+    "min_indicators": 2,
+    "description": "AI-generated content is automatically whitelisted to prevent false positives"
+  }
+}

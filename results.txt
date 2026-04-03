@@ -1,0 +1,10 @@
+Decoded content length: 900
+
+--- Scanning Patterns ---
+MATCH: PHP
+MATCH: HTML
+
+--- Scanning Hex String (Simulating 'Base64' check) ---
+Pickle DID NOT match Decoded Text
+Base64 DID NOT match
+PHP Matched on Decoded Text: '<?php'

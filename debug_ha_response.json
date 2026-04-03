@@ -1,0 +1,254 @@
+{
+  "GET /overview/c7c5b8a1f8bb648c54a559f6328c7e4c5d6f50c6527ba28bc4ac9f2e49824818": {
+    "status": 200,
+    "body": {
+      "sha256": "c7c5b8a1f8bb648c54a559f6328c7e4c5d6f50c6527ba28bc4ac9f2e49824818",
+      "last_file_name": "single_1772809013_6748_Kotlin.jpg",
+      "other_file_name": [],
+      "threat_score": null,
+      "verdict": "malicious",
+      "url_analysis": false,
+      "size": 13827620,
+      "type": "JPEG image data, JFIF standard 1.01, resolution (DPI), density 300x300, segment length 16, Exif Standard: [TIFF image data, little-endian, direntries=5, xresolution=74, yresolution=82, resolutionunit=2, software=Topaz Gigapixel AI 7.3.0 (Windows)], comment: \"<code>\", baseline, precision 8, 5824x3264, components 3",
+      "type_short": [
+        "image",
+        "jpg"
+      ],
+      "submitted_at": "2026-03-06T14:57:26+00:00",
+      "analysis_start_time": "2026-03-06T14:57:24+00:00",
+      "last_multi_scan": "2026-03-06T14:57:26+00:00",
+      "tags": [],
+      "architecture": null,
+      "vx_family": "Image/malicious_confidence_100%",
+      "multiscan_result": 50,
+      "scanners": [
+        {
+          "name": "CrowdStrike Falcon Static Analysis (ML)",
+          "status": "malicious",
+          "status_raw": "malicious",
+          "error_message": null,
+          "progress": 100,
+          "total": null,
+          "positives": null,
+          "percent": 100,
+          "anti_virus_results": []
+        },
+        {
+          "name": "Metadefender",
+          "status": "clean",
+          "status_raw": "clean",
+          "error_message": null,
+          "progress": 100,
+          "total": 26,
+          "positives": 0,
+          "percent": 0,
+          "anti_virus_results": []
+        }
+      ],
+      "scanners_v2": {
+        "crowdstrike_ml": {
+          "name": "CrowdStrike Falcon Static Analysis (ML)",
+          "status": "malicious",
+          "status_raw": "malicious",
+          "error_message": null,
+          "progress": 100,
+          "percent": 100,
+          "anti_virus_results": []
+        },
+        "metadefender": {
+          "name": "Metadefender",
+          "status": "clean",
+          "status_raw": "clean",
+          "error_message": null,
+          "progress": 100,
+          "total": 26,
+          "positives": 0,
+          "percent": 0,
+          "anti_virus_results": []
+        },
+        "virustotal": null,
+        "urlscan_io": null,
+        "scam_adviser": null,
+        "clean_dns": null,
+        "bfore_ai": null,
+        "criminal_ip": null,
+        "vipre": null
+      },
+      "submit_context": [],
+      "related_parent_hashes": [],
+      "related_children_hashes": [],
+      "reports": [
+        "69aaeb547ed817f149030e13"
+      ],
+      "whitelisted": false,
+      "children_in_queue": 0,
+      "children_in_progress": 0,
+      "community_score_votes_down": 0,
+      "community_score_votes_up": 0,
+      "related_reports": []
+    }
+  },
+  "GET /overview/c7c5b8a1f8bb648c54a559f6328c7e4c5d6f50c6527ba28bc4ac9f2e49824818/summary": {
+    "status": 200,
+    "body": {
+      "sha256": "c7c5b8a1f8bb648c54a559f6328c7e4c5d6f50c6527ba28bc4ac9f2e49824818",
+      "threat_score": null,
+      "verdict": "malicious",
+      "submitted_at": "2026-03-06T14:57:26+00:00",
+      "analysis_start_time": "2026-03-06T14:57:24+00:00",
+      "last_multi_scan": "2026-03-06T14:57:26+00:00",
+      "multiscan_result": 50
+    }
+  },
+  "search/hash": {
+    "status": 200,
+    "keys": [
+      "sha256s",
+      "reports"
+    ],
+    "body": {
+      "sha256s": [
+        "c7c5b8a1f8bb648c54a559f6328c7e4c5d6f50c6527ba28bc4ac9f2e49824818"
+      ],
+      "reports": [
+        {
+          "id": "69aaeb547ed817f149030e13",
+          "environment_id": 160,
+          "environment_description": "Windows 10 64 bit",
+          "state": "ERROR",
+          "error_type": "FILE_TYPE_BAD_ERROR",
+          "error_origin": "CLIENT",
+          "verdict": null
+        }
+      ]
+    }
+  },
+  "report/69aaeb547ed817f149030e13/summary": {
+    "status": 200,
+    "keys": [
+      "classification_tags",
+      "tags",
+      "submissions",
+      "machine_learning_models",
+      "crowdstrike_ai",
+      "warnings",
+      "job_id",
+      "environment_id",
+      "environment_description",
+      "size",
+      "type",
+      "type_short",
+      "target_url",
+      "state",
+      "error_type",
+      "error_origin",
+      "submit_name",
+      "md5",
+      "sha1",
+      "sha256",
+      "sha512",
+      "ssdeep",
+      "imphash",
+      "entrypoint",
+      "entrypoint_section",
+      "image_base",
+      "subsystem",
+      "image_file_characteristics",
+      "dll_characteristics",
+      "major_os_version",
+      "minor_os_version",
+      "av_detect",
+      "vx_family",
+      "url_analysis",
+      "analysis_start_time",
+      "threat_score",
+      "interesting",
+      "threat_level",
+      "verdict",
+      "certificates",
+      "is_certificates_valid",
+      "certificates_validation_message",
+      "domains",
+      "compromised_hosts",
+      "hosts",
+      "total_network_connections",
+      "total_processes",
+      "total_signatures",
+      "extracted_files",
+      "file_metadata",
+      "processes",
+      "mitre_attcks",
+      "network_mode",
+      "signatures"
+    ],
+    "body": {
+      "classification_tags": [],
+      "tags": [],
+      "submissions": [
+        {
+          "submission_id": "69aaeb547ed817f149030e14",
+          "filename": "single_1772809013_6748_Kotlin.jpg",
+          "url": null,
+          "created_at": "2026-03-06T14:57:24+00:00"
+        }
+      ],
+      "machine_learning_models": [],
+      "crowdstrike_ai": {
+        "executable_process_memory_analysis": [],
+        "analysis_related_urls": []
+      },
+      "warnings": [],
+      "job_id": "69aaeb547ed817f149030e13",
+      "environment_id": 160,
+      "environment_description": "Windows 10 64 bit",
+      "size": 13827620,
+      "type": "JPEG image data, JFIF standard 1.01, resolution (DPI), density 300x300, segment length 16, Exif Standard: [TIFF image data, little-endian, direntries=5, xresolution=74, yresolution=82, resolutionunit=2, software=Topaz Gigapixel AI 7.3.0 (Windows)], comment: \"<code>\", baseline, precision 8, 5824x3264, components 3",
+      "type_short": [
+        "image",
+        "jpg"
+      ],
+      "target_url": null,
+      "state": "ERROR",
+      "error_type": "FILE_TYPE_BAD_ERROR",
+      "error_origin": "CLIENT",
+      "submit_name": "single_1772809013_6748_Kotlin.jpg",
+      "md5": "cdb88be17593f3feb3858fe676ffba12",
+      "sha1": "cc0cad973a8ac3b478979126420c3981a439be30",
+      "sha256": "c7c5b8a1f8bb648c54a559f6328c7e4c5d6f50c6527ba28bc4ac9f2e49824818",
+      "sha512": "62672091cbaa639f200ae161b7f8647e76cf6946f373ae324a066de511842e1c9e3b6f109c27a6056ca723b7c6d6cf7462b762792970ee8d996da57dded2a9ff",
+      "ssdeep": null,
+      "imphash": null,
+      "entrypoint": null,
+      "entrypoint_section": null,
+      "image_base": null,
+      "subsystem": null,
+      "image_file_characteristics": [],
+      "dll_characteristics": [],
+      "major_os_version": null,
+      "minor_os_version": null,
+      "av_detect": null,
+      "vx_family": null,
+      "url_analysis": false,
+      "analysis_start_time": "2026-03-06T14:57:24+00:00",
+      "threat_score": null,
+      "interesting": false,
+      "threat_level": null,
+      "verdict": null,
+      "certificates": [],
+      "is_certificates_valid": null,
+      "certificates_validation_message": null,
+      "domains": [],
+      "compromised_hosts": [],
+      "hosts": [],
+      "total_network_connections": 0,
+      "total_processes": 0,
+      "total_signatures": 0,
+      "extracted_files": [],
+      "file_metadata": null,
+      "processes": [],
+      "mitre_attcks": [],
+      "network_mode": "default",
+      "signatures": []
+    }
+  }
+}

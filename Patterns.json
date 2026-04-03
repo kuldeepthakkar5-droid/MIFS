@@ -1,0 +1,301 @@
+{
+  "PHP": {
+    "pattern": "<\\?php",
+    "category": "Web Shell",
+    "severity": "critical",
+    "techniques": [
+      "T1059.003",
+      "T1505.003"
+    ],
+    "notes": "Detects the presence of PHP opening tags, a strong indicator of a web shell in image metadata."
+  },
+  "Bash": {
+    "pattern": "#!/bin/bash.*?(/dev/tcp/[\\d\\.]+/\\d+.*?0>&1|nc\\s+\\S+\\s+\\d+|netcat\\s+\\S+\\s+\\d+)|bash\\s+-i\\s+>&\\s+/dev/tcp/[\\d\\.]+/\\d+\\s+0>&1|(cat\\s+/etc/passwd|cat\\s+/etc/shadow).*?(nc\\s+|netcat\\s+)",
+    "severity": "critical",
+    "category": "Command Injection",
+    "techniques": [
+      "T1059.004"
+    ],
+    "notes": "Complete bash reverse shell command detected"
+  },
+  "JavaScript": {
+    "pattern": "<script.*?>.*?<\\/script>|eval\\s*\\(|document\\.cookie|window\\.location|setTimeout\\s*\\(|console\\.log\\s*\\(.*?process\\.version.*?\\)",
+    "category": "Web",
+    "severity": "medium",
+    "techniques": [
+      "T1059.007"
+    ],
+    "notes": "JavaScript injection/XSS – fixed HTML entities"
+  },
+  "ASP": {
+    "pattern": "Server\\.CreateObject\\s*\\(|Response\\.Write\\s*\\(|Request\\.(?:Form|QueryString)\\s*\\([^)]*\\)|Session\\s*\\([^)]*\\)",
+    "category": "Web",
+    "severity": "medium",
+    "techniques": [
+      "T1059.003"
+    ],
+    "notes": "Classic ASP-specific execution methods (excluding generic Execute)"
+  },
+  "XSS_Script_Injection": {
+    "pattern": "<script[^>]*>.*?</script>|javascript:[^\"'\\s]+|\\b(onclick|onerror|onload|onmouseover|onfocus|onblur)\\s*=\\s*[\"'][^\"']*[\"']",
+    "severity": "critical",
+    "category": "Cross-Site Scripting",
+    "techniques": [
+      "T1059.007"
+    ],
+    "notes": "XSS script injection detected in metadata"
+  },
+  "HTML": {
+    "pattern": "<html.*?>.*?<\\/html>|<iframe|<img\\s+src=|onerror=",
+    "category": "Web",
+    "severity": "low",
+    "techniques": [],
+    "notes": "Suspicious HTML injection – fixed HTML entities"
+  },
+  "PowerShell": {
+    "pattern": "(?:@echo\\s+off.*?powershell\\s+-c.*?|\\$client\\s*=\\s*|powershell.*?)(?:New-Object\\s+System\\.Net\\.Sockets\\.)?TCPClient(?:\\s*\\([\"'][^\"']*[\"']\\s*,\\s*\\d+|.*?GetStream|.*?Close)|IEX\\s*\\(.*?New-Object\\s+Net\\.WebClient\\s*\\).*?DownloadString\\s*\\([\"']http://[^\"']+[\"']\\s*\\)|Invoke-Expression\\s*\\(.*?Net\\.WebClient\\s*\\).*?DownloadString",
+    "severity": "critical",
+    "category": "Command Injection",
+    "techniques": [
+      "T1059.003",
+      "T1059.001"
+    ],
+    "notes": "PowerShell malicious commands detection (reverse shell, IEX with DownloadString for remote code execution)"
+  },
+  "Python": {
+    "pattern": "import\\s+(?:os|socket|pty|subprocess)[\\s\\S]{0,200}?(socket\\.socket\\s*\\(|pty\\.spawn|subprocess\\.call\\s*\\(|os\\.system\\s*\\([^)]*(?:\\)\\s*\\))?)",
+    "severity": "critical",
+    "category": "Command Injection",
+    "techniques": [
+      "T1059.006"
+    ],
+    "notes": "Python reverse shell or command execution (broad detection)"
+  },
+  "Java": {
+    "pattern": "Runtime\\.getRuntime\\s*\\(|ProcessBuilder\\s*\\(|javax\\.script|ScriptEngineManager",
+    "category": "Programming",
+    "severity": "medium",
+    "techniques": [
+      "T1059.005"
+    ],
+    "notes": "Java runtime execution"
+  },
+  "Rust_Command_Execution": {
+    "pattern": "use\\s+std::process::Command;.*?Command::new\\s*\\(.*?\\).*?\\.(?:status|output|spawn)\\s*\\(.*?(?:\\.unwrap\\s*\\(\\s*\\)\\s*;\\s*\\})?",
+    "severity": "high",
+    "category": "Programming",
+    "techniques": [
+      "T1059.004"
+    ],
+    "notes": "Rust system command execution"
+  },
+  "Golang_Reverse_Shell": {
+    "pattern": "package\\s+main.*?import\\s*\\(.*?\"net\".*?\"os/exec\".*?\\).*?net\\.Dial\\s*\\(\\s*\"tcp\".*?exec\\.Command\\s*\\(.*?/bin/(sh|bash).*?cmd\\.(Stdin|Stdout|Stderr)\\s*=.*?cmd\\.Run\\s*\\(\\s*\\)",
+    "category": "Command Injection",
+    "severity": "critical",
+    "techniques": [
+      "T1059.006"
+    ],
+    "notes": "Go language reverse shell detection"
+  },
+  "Lua": {
+    "pattern": "(?s)(?:<\\?lua.*?local\\s+(?:host|port).*?require\\s*\\([\"']socket[\"']\\).*?tcp:connect.*?while\\s+true\\s+do.*?tcp:receive.*?io\\.popen.*?\\?>|local\\s+(?:host|port|socket|tcp)\\s*[,=].*?require\\s*\\([\"']socket[\"']\\).*?tcp:connect\\s*\\(.*?while\\s+true\\s+do.*?tcp:(?:receive|send)\\s*\\(|require\\s*\\([\"']socket[\"']\\).*?(?:tcp:connect|while\\s+true)|os\\.execute\\s*\\(|io\\.popen\\s*\\(.*?[\"'][^\"']*(?:sh|bash|cmd)[\"'])",
+    "severity": "critical",
+    "category": "Command Injection",
+    "techniques": [
+      "T1059.006",
+      "T1071.001"
+    ],
+    "notes": "Detects comprehensive Lua reverse shells including embedded PHP-style tags and socket connections"
+  },
+  "Swift_Process_Execution": {
+    "pattern": "(?:import\\s+Foundation.*?)?Process\\.(?:launchedProcess|launch)\\s*\\(.*?(?:launchPath|executableURL)\\s*:.*?(?:/bin/sh|/bin/bash|/usr/bin/env|sh|bash)(?:.*?arguments:\\s*\\[[^\\]]*\\]\\s*\\))?",
+    "severity": "critical",
+    "category": "Programming",
+    "techniques": [
+      "T1059.006"
+    ],
+    "notes": "Swift process execution with shell access - captures complete command with arguments"
+  },
+  "Objective C": {
+    "pattern": "#include\\s*<[^>]+>.*?(?:int\\s+)?main\\s*\\([^)]*\\)\\s*\\{.*?system\\s*\\(",
+    "severity": "medium",
+    "category": "Programming",
+    "techniques": [
+      "T1059.004"
+    ],
+    "notes": "C program with system calls"
+  },
+  "Matlab": {
+    "pattern": "eval\\s*\\(",
+    "category": "Programming",
+    "severity": "low",
+    "techniques": [],
+    "notes": "Matlab eval"
+  },
+  "Office_Macro": {
+    "pattern": "(?:(?:Sub\\s+)?AutoOpen\\s*\\(|(?:Sub\\s+)?Document_Open\\s*\\(|CreateObject\\s*\\(\\s*[\"'](?:WScript\\.Shell|Shell\\.Application)[\"']|WScript\\.Shell|DDEAUTO\\s+[\"'][^\"']*(?:cmd\\.exe|powershell)[^\"']*[\"']|DDE:\\s*(?:cmd|powershell)\\s+[^.;\\n]+|=cmd\\|'[^']*(?:powershell|cmd)|XLM\\s+macro\\s+(?:EXEC|CALL)|AutoOpen(?:\\s*,|\\b))",
+    "category": "Office_Macro",
+    "severity": "high",
+    "techniques": [
+      "T1059.005",
+      "T1203"
+    ],
+    "notes": "Enhanced Office macro and DDE malware detection with improved specificity"
+  },
+  "Pickle": {
+    "pattern": "pickle\\.loads\\s*\\(|cPickle\\.loads\\s*\\(|gASV[A-Za-z0-9+/]{10,}|gANV[A-Za-z0-9+/]{10,}|gAJV[A-Za-z0-9+/]{10,}",
+    "category": "Malware",
+    "severity": "high",
+    "techniques": [
+      "T1055"
+    ],
+    "notes": "Python pickle deserialization (RCE vector) - includes Base64 encoded pickle headers"
+  },
+  "Flutter": {
+    "pattern": "import\\s+[\\'\"]dart:io[\\'\"][\\s\\S]{0,300}Process\\.run\\s*\\(|Process\\.run\\s*\\([^)]*runInShell\\s*:\\s*true|dart:io[\\s\\S]{0,200}Process\\.(?:run|start)\\s*\\(",
+    "category": "Command_Injection",
+    "severity": "high",
+    "techniques": [
+      "T1059",
+      "T1203"
+    ],
+    "notes": "Flutter/Dart malicious code - process execution via dart:io Process.run"
+  },
+  "Kotlin": {
+    "pattern": "import\\s+android\\.os\\.Bundle[\\s\\S]*?class\\s+\\w+\\s*:\\s*AppCompatActivity",
+    "category": "Command Injection",
+    "severity": "high",
+    "techniques": [
+      "T1059",
+      "T1027"
+    ],
+    "notes": "Kotlin/Android payload with process execution"
+  },
+  "Base64_Obfuscation": {
+    "pattern": "(?=.*[g-zG-Z+/])(?:[A-Za-z0-9+/]{40,}={0,2})",
+    "category": "Obfuscation",
+    "severity": "medium",
+    "techniques": [
+      "T1027"
+    ],
+    "notes": "Base64 encoded data (minimum 40 chars for real payloads)"
+  },
+  "Generic_Obfuscation": {
+    "pattern": "String\\.fromCharCode\\s*\\(|unescape\\s*\\(|atob\\s*\\(|btoa\\s*\\(",
+    "category": "Obfuscation",
+    "severity": "medium",
+    "techniques": [
+      "T1027"
+    ],
+    "notes": "JS string obfuscation"
+  },
+  "Metasploit": {
+    "pattern": "msfvenom|meterpreter|reverse_tcp|lhost=|lport=",
+    "category": "Malware",
+    "severity": "high",
+    "techniques": [
+      "T1059.003"
+    ],
+    "notes": "Metasploit indicators"
+  },
+  "CobaltStrike": {
+    "pattern": "smb_beacon|ReflectiveLoader|stageless|beacon_payload",
+    "category": "Malware",
+    "severity": "high",
+    "techniques": [
+      "T1055",
+      "T1218"
+    ],
+    "notes": "Cobalt Strike beacon/injection"
+  },
+  "Ruby": {
+    "pattern": "require\\s+[\"']socket[\"'][\\s\\S]*?TCPSocket\\.new[\\s\\S]*?while[\\s\\S]*?server\\.gets[\\s\\S]*?IO\\.popen[\\s\\S]*?server\\.print[\\s\\S]*?io\\.read[\\s\\S]*?end",
+    "category": "Command Injection",
+    "severity": "critical",
+    "techniques": [
+      "T1059.006"
+    ],
+    "notes": "Complete Ruby reverse shell with socket connection and command execution loop"
+  },
+  "C": {
+    "pattern": "#include\\s+<(?:stdio\\.h|stdlib\\.h|unistd\\.h)>[\\s\\S]{0,300}(?:system\\s*\\(|execv\\s*\\(|popen\\s*\\()[\\s\\S]{0,100}(?:/bin/sh|/bin/bash|cmd)",
+    "category": "Programming",
+    "severity": "medium",
+    "techniques": [],
+    "notes": "C process creation"
+  },
+  "Windows_Shellcode": {
+    "pattern": "(?:WinExec\\s*\\([^)]*(?:cmd\\.exe|powershell\\.exe)[^)]*\\)|ShellExecute(?:A|W)?\\s*\\([^)]*(?:cmd\\.exe|powershell\\.exe)[^)]*\\)|rundll32\\.exe\\s+\\w+\\.dll\\s*,|\\\\x[0-9a-fA-F]{2}\\\\x[0-9a-fA-F]{2}.*?(?:cmd\\.exe|powershell\\.exe))",
+    "category": "Shellcode",
+    "severity": "high",
+    "techniques": [
+      "T1059.001",
+      "T1218"
+    ],
+    "notes": "Windows shellcode with API calls or assembly - excludes DDE/Office macro context"
+  },
+  "Linux_Shellcode": {
+    "pattern": "(?:\\x31\\xc0\\x50\\x68|\\x6a\\x0b\\x58\\x99|\\xeb\\x1f\\x5e\\x89\\x76\\x08|\\x48\\x31\\xc0\\x48\\x31\\xff).*?(?:/bin/sh|/bin/bash|execve)",
+    "category": "Shellcode",
+    "severity": "high",
+    "techniques": [
+      "T1059.004"
+    ],
+    "notes": "Linux shellcode with hex instruction sequences (not just shell paths)"
+  },
+  "Cloud_Secrets": {
+    "pattern": "aws\\s+.*secret|gcloud\\s+.*key|terraform\\s+.*resource|kubeconfig|helm\\s+install",
+    "category": "Cloud",
+    "severity": "medium",
+    "techniques": [
+      "T1552"
+    ],
+    "notes": "Potential cloud secrets"
+  },
+  "Discord_Tokens": {
+    "pattern": "discord(?:app)?\\.com/api/webhooks|token=[\\w-]{20,}|mfa\\.[A-Za-z0-9_-]{20,}|[A-Za-z0-9]{15,}\\.[A-Za-z0-9_-]{4,}\\.[A-Za-z0-9_-]{15,}",
+    "category": "Exfiltration",
+    "severity": "high",
+    "techniques": [
+      "T1041"
+    ],
+    "notes": "Discord webhook, token, MFA token, or bot token patterns"
+  },
+  "Crypto_Miners": {
+    "pattern": "(xmrig|xmr-stak|cpuminer|minerd|--donate-level|stratum\\+tcp|rx/0|cryptonight|randomx|monero|--algo=|--pool=|--user=|--pass=|--tls|minergate|ethash|wallet|mining\\.pool|pool\\..*:\\d+)",
+    "category": "Crypto",
+    "severity": "high",
+    "techniques": [
+      "T1496"
+    ],
+    "notes": "Comprehensive cryptocurrency miner detection including XMRig, Monero, and common mining parameters"
+  },
+  "Stego_Tools": {
+    "pattern": "(steghide|zsteg|openstego|outguess|silenteye|lsb|stego)",
+    "category": "Steganography",
+    "severity": "medium",
+    "techniques": [
+      "T1027"
+    ],
+    "notes": "Steganography tools"
+  },
+  "Perl": {
+    "pattern": "#!/usr/bin/perl[\\s\\S]*?use\\s+Socket[\\s\\S]*?socket\\s*\\([\\s\\S]*?connect\\s*\\([\\s\\S]*?open\\s*\\(\\s*STD(?:IN|OUT|ERR)[\\s\\S]*?exec\\s*\\([\\s\\S]*?/bin/(?:bash|sh)(?:\\s+-i)?(?:[\"']?\\s*\\))?(?:\\s*;)?",
+    "category": "Command Injection",
+    "severity": "critical",
+    "techniques": [
+      "T1059.006"
+    ],
+    "notes": "Perl reverse shell payload detected - complete socket connection with shell execution"
+  },
+  "ROT13": {
+    "pattern": "(?i)(?![A-Za-z]*cdefghij[A-Za-z]*)(?![A-Za-z]*abcdefghi[A-Za-z]*)(?:[a-zA-Z]{20,})",
+    "category": "Encoding",
+    "severity": "medium",
+    "techniques": [
+      "T1027"
+    ],
+    "notes": "ROT13 encoded content detected"
+  }
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Base64(Encoding), PHP",
+    "details": {
+      "category": "PHP",
+      "severity": "HIGH",
+      "description": "Multiple components detected: Base64(Encoding), PHP",
+      "all_scripts": [
+        "PHP"
+      ],
+      "encodings": [
+        "Base64"
+      ],
+      "indicators": [
+        "Command_Chaining"
+      ],
+      "display_name": "Base64(Encoding), PHP",
+      "techniques": [
+        "T1027"
+      ],
+      "notes": "Base64 encoded data (minimum 40 chars for real payloads)",
+      "encoding": "BASE64",
+      "additional_indicators": [
+        "Command_Chaining"
+      ]
+    },
+    "match": "PD9waHAgZXZhbCgkX1BP"
+  }
+]
